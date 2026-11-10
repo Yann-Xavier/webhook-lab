@@ -47,3 +47,10 @@ do emissor descartando a resposta, sem interromper a conexão de rede.
 
 Para repetir a demonstração do zero, aponte `WEBHOOK_DB` para um novo
 arquivo. Reverter o código no Git não reverte registros no SQLite.
+
+## Dados e privacidade
+
+- Use apenas dados sintéticos. O laboratório não foi feito para receber dados reais de clientes.
+- O receptor grava o `id` e a `message` de cada evento no arquivo SQLite indicado por `WEBHOOK_DB` (padrão: `events.sqlite3`). Não há retenção nem exclusão automática: para apagar os dados, remova o arquivo.
+- O endpoint não tem autenticação. Não o exponha fora da máquina local.
+- Os arquivos `*.sqlite3` estão no `.gitignore`, para que bancos locais não sejam versionados.
