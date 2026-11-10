@@ -27,9 +27,12 @@ a variável de ambiente `WEBHOOK_DB`.
 python -m pytest -q
 ```
 
-O teste simula a perda da resposta descartando a primeira resposta HTTP
-e verifica o efeito diretamente no banco. O laboratório usa dados
-sintéticos e foi projetado para execução local.
+São dois testes:
+
+- **Resposta perdida.** O emissor descarta a primeira resposta HTTP e reenvia. O teste confere no banco que existe um único registro.
+- **Entregas simultâneas.** Quatro threads enviam o mesmo evento ao mesmo tempo. Só uma resposta volta com `accepted: true` e o banco termina com um único registro.
+
+As versões das dependências estão fixadas em `requirements.txt`, e o CI roda com Python 3.12. O laboratório usa dados sintéticos e foi projetado para execução local.
 
 ## Escopo e critérios de aceite
 
@@ -44,3 +47,10 @@ do emissor descartando a resposta, sem interromper a conexão de rede.
 
 Para repetir a demonstração do zero, aponte `WEBHOOK_DB` para um novo
 arquivo. Reverter o código no Git não reverte registros no SQLite.
+
+## Dados e privacidade
+
+- Use apenas dados sintéticos. O laboratório não foi feito para receber dados reais de clientes.
+- O receptor grava o `id` e a `message` de cada evento no arquivo SQLite indicado por `WEBHOOK_DB` (padrão: `events.sqlite3`). Não há retenção nem exclusão automática: para apagar os dados, remova o arquivo.
+- O endpoint não tem autenticação. Não o exponha fora da máquina local.
+- Os arquivos `*.sqlite3` estão no `.gitignore`, para que bancos locais não sejam versionados.
